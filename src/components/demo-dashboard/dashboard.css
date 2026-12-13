@@ -1,0 +1,193 @@
+/*
+ * Demo staff dashboard (smart-menu-design/source/dashboard.dc.html).
+ * Tokens are the design's `T` object, as-is. Default theme is DARK;
+ * <html data-theme="light"> switches it (same toggle and saved choice as the landing).
+ */
+
+.sm-dash {
+  --bg: #0c0d10;
+  --surface: #15171c;
+  --surface2: #1f222a;
+  --line: #2a2e37;
+  --fg: #f3f0ea;
+  --muted: #a6a6af;
+  --accent: #ff7a2f;
+  --onAccent: #17181c;
+  --accentText: #ff9a5c;
+  --navBg: #0f1014;
+  --ok: #1e8a52;
+  --okText: #5ed196;
+  --okBg: rgba(47, 158, 99, 0.16);
+  --warnText: #f2c14e;
+  --warnBg: rgba(242, 193, 78, 0.14);
+  --blueText: #8cb8ff;
+  --shadow: rgba(0, 0, 0, 0.7);
+  --ink: #1f222a;
+  --free: #4a4e58;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] .sm-dash {
+  --bg: #f6f3ee;
+  --surface: #ffffff;
+  --surface2: #efebe4;
+  --line: #e3ded4;
+  --fg: #17181c;
+  --muted: #5c5d65;
+  --accent: #ff7a2f;
+  --onAccent: #17181c;
+  --accentText: #b3470c;
+  --navBg: #fbf9f6;
+  --ok: #1e8a52;
+  --okText: #1a7345;
+  --okBg: rgba(30, 138, 82, 0.12);
+  --warnText: #875f00;
+  --warnBg: rgba(224, 161, 0, 0.16);
+  --blueText: #1d5fd1;
+  --shadow: rgba(40, 30, 20, 0.3);
+  --ink: #17181c;
+  --free: #c9c3b8;
+  color-scheme: light;
+}
+
+html:has(.sm-dash) {
+  background: #0c0d10;
+}
+html[data-theme="light"]:has(.sm-dash) {
+  background: #f6f3ee;
+}
+
+.sm-dash {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-dm), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.sm-dash,
+.sm-dash * {
+  box-sizing: border-box;
+}
+.sm-dash * {
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease,
+    translate 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.sm-dash :focus-visible {
+  outline: 2px solid var(--accentText);
+  outline-offset: 2px;
+}
+.sm-dash .brico {
+  font-family: var(--font-display-face), sans-serif;
+}
+.sm-dash h1,
+.sm-dash h2 {
+  font-family: var(--font-display-face), sans-serif;
+}
+
+.sm-dash .lift:hover {
+  translate: 0 -3px;
+  box-shadow: 0 18px 36px -24px var(--shadow);
+}
+.sm-dash .navi:hover {
+  background: var(--surface2);
+}
+
+.sm-dash .up {
+  animation-name: dash-up;
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-fill-mode: both;
+}
+.sm-dash .ping {
+  animation: dash-ping 1.8s ease-out infinite;
+}
+.sm-dash .ping-fast {
+  animation: dash-ping 1.5s ease-out infinite;
+}
+.sm-dash .draw {
+  stroke-dasharray: 400;
+  animation: dash-draw 2s ease-out both;
+}
+.sm-dash .grow-y {
+  transform-origin: bottom;
+  animation-name: dash-grow;
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-fill-mode: both;
+}
+
+@keyframes dash-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dash-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes dash-draw {
+  from { stroke-dashoffset: 400; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes dash-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* Invoices table */
+.sm-dash .t {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+  font-size: 14px;
+}
+.sm-dash .t th,
+.sm-dash .t td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.sm-dash .t thead th {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface2);
+}
+.sm-dash .t tbody tr:last-child td,
+.sm-dash .t tbody tr:last-child th {
+  border-bottom: 0;
+}
+.sm-dash .t .num {
+  text-align: right;
+}
+
+/* Responsive (design: 900px). 520/420 added so cards hold at 360px. */
+@media (max-width: 900px) {
+  .sm-dash .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .sm-dash .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .sm-dash .stations { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .sm-dash .hide-sm { display: none !important; }
+  .sm-dash .pad { padding-left: 16px !important; padding-right: 16px !important; }
+}
+@media (max-width: 520px) {
+  .sm-dash .kpis { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 420px) {
+  .sm-dash .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .sm-dash .card { padding: 18px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-dash * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

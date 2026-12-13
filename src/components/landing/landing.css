@@ -1,0 +1,498 @@
+/*
+ * Landing page v2 (smart-menu-design/source/landing-v2.dc.html).
+ * Tokens from DESIGN-BRIEF §2; keyframes and helpers from the design's <helmet>.
+ * Everything is scoped to .sm-landing so the staff app is unaffected.
+ * Default theme is light; <html data-theme="dark"> switches it.
+ */
+
+.sm-landing {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface2: #f1eee8;
+  --line: #e5e0d7;
+  --fg: #14121c;
+  --muted: #5d5a66;
+  --accent: #ff7a2f;
+  --accentText: #b3470c;
+  --navBg: rgba(250, 248, 244, 0.78);
+  --device: #14121c;
+  --okBg: rgba(30, 138, 82, 0.12);
+  --okText: #1a7345;
+  --shadow: rgba(40, 30, 20, 0.35);
+  --ink: #14121c;
+  --fanLine: #7a6fb8;
+  --danger: #b42318;
+  --dangerBg: rgba(180, 35, 24, 0.08);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] .sm-landing {
+  --bg: #0b0a11;
+  --surface: #15131d;
+  --surface2: #1e1b28;
+  --line: #2c2939;
+  --fg: #f4f1ec;
+  --muted: #a9a6b5;
+  --accent: #ff7a2f;
+  --accentText: #ff9a5c;
+  --navBg: rgba(11, 10, 17, 0.72);
+  --device: #2c2939;
+  --okBg: rgba(47, 158, 99, 0.16);
+  --okText: #5ed196;
+  --shadow: rgba(0, 0, 0, 0.75);
+  --ink: #15131d;
+  --fanLine: #7c74a6;
+  --danger: #ff8a7a;
+  --dangerBg: rgba(255, 138, 122, 0.12);
+  color-scheme: dark;
+}
+
+/* Overscroll and the area behind the page match the theme. */
+html:has(.sm-landing) {
+  background: #faf8f4;
+}
+html[data-theme="dark"]:has(.sm-landing) {
+  background: #0b0a11;
+}
+
+.sm-landing {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-dm), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+.sm-landing,
+.sm-landing * {
+  box-sizing: border-box;
+}
+.sm-landing * {
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease,
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    rotate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    scale 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+.sm-landing h1,
+.sm-landing h2,
+.sm-landing h3 {
+  text-wrap: balance;
+}
+/* Anchored sections land below the floating nav. */
+.sm-landing [id] {
+  scroll-margin-top: 100px;
+}
+.sm-landing :focus-visible {
+  outline: 2px solid var(--accentText);
+  outline-offset: 3px;
+}
+
+/* Form controls (sign-in and sign-up share the landing theme). */
+.sm-landing .field {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 16px;
+}
+.sm-landing .field::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+.sm-landing .field:hover {
+  border-color: var(--muted);
+}
+.sm-landing .field:focus-visible {
+  outline: none;
+  border-color: #ff7a2f;
+  box-shadow: 0 0 0 4px rgba(255, 122, 47, 0.16);
+}
+.sm-landing .field[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.sm-landing .field[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 4px var(--dangerBg);
+}
+@keyframes sm-spin-fast {
+  to { transform: rotate(360deg); }
+}
+.sm-landing .spinner {
+  animation: sm-spin-fast 0.8s linear infinite;
+}
+
+/* Sign-in "live sync" panel (login.dc.html): always dark. */
+.sm-landing .sync-grid {
+  background-image:
+    linear-gradient(#211e2c 1px, transparent 1px),
+    linear-gradient(90deg, #211e2c 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+}
+.sm-landing .beam {
+  stroke-dasharray: 16 120;
+  animation-duration: 3.4s;
+  animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+.sm-landing .beam-in { animation-name: sm-beam-in; }
+.sm-landing .beam-out { animation-name: sm-beam-out; }
+.sm-landing .hub-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sm-ring 3.4s ease-out infinite;
+}
+.sm-landing .ticker-roll {
+  animation: sm-roll 13.6s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+.sm-landing .cta:hover {
+  box-shadow: 0 18px 40px -14px rgba(255, 122, 47, 0.8);
+}
+@keyframes sm-beam-in {
+  0% { stroke-dashoffset: 16; opacity: 0; }
+  8% { opacity: 1; }
+  50% { stroke-dashoffset: -100; opacity: 1; }
+  52%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes sm-beam-out {
+  0% { stroke-dashoffset: -100; opacity: 0; }
+  8% { opacity: 1; }
+  50% { stroke-dashoffset: 16; opacity: 1; }
+  52%, 100% { stroke-dashoffset: 16; opacity: 0; }
+}
+@keyframes sm-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes sm-roll {
+  0%, 20% { transform: translateY(0); }
+  25%, 45% { transform: translateY(-34px); }
+  50%, 70% { transform: translateY(-68px); }
+  75%, 95% { transform: translateY(-102px); }
+  100% { transform: translateY(-136px); }
+}
+/* Stage is a fixed 600×600 composition: design steps 1180/640, plus 420 for 360px phones. */
+@media (max-width: 1180px) { .sm-landing .sync-stage { zoom: 0.78; } }
+@media (max-width: 640px) { .sm-landing .sync-stage { zoom: 0.56; } }
+@media (max-width: 420px) { .sm-landing .sync-stage { zoom: 0.46; } }
+
+/* Type */
+.sm-landing .brico {
+  font-family: var(--font-display-face), sans-serif;
+}
+.sm-landing .deva {
+  font-family: var(--font-devanagari), sans-serif;
+}
+.sm-landing .it {
+  font-family: var(--font-serif), serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Hover */
+/* `translate`, not `transform`: reveal animations and tilted cards keep their transform. */
+.sm-landing .lift:hover {
+  translate: 0 -8px;
+  box-shadow: 0 30px 60px -30px var(--shadow);
+}
+.sm-landing .btn:hover {
+  translate: 0 -2px;
+}
+.sm-landing .flink:hover {
+  color: var(--fg);
+}
+
+/* Effects */
+.sm-landing .grad {
+  background: linear-gradient(90deg, #8b7cf6, #e85d9c, #ff7a2f, #8b7cf6);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sm-shine 7s linear infinite;
+}
+.sm-landing .dots {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.sm-landing .stripe {
+  background: repeating-linear-gradient(to bottom, var(--fg) 0 2px, transparent 2px 7px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 25%, rgba(0, 0, 0, 0.15));
+  mask-image: linear-gradient(to bottom, #000 25%, rgba(0, 0, 0, 0.15));
+  animation: sm-stripes 3s linear infinite;
+}
+.sm-landing .up {
+  /* Longhands, so [animation-delay:…] utilities can stagger it. */
+  animation-name: sm-up;
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-fill-mode: both;
+}
+@supports (animation-timeline: view()) {
+  .sm-landing .reveal {
+    animation: sm-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+  }
+}
+
+.sm-landing .breathe-l {
+  transform-origin: 244px 430px;
+  animation: sm-breathe 8s ease-in-out infinite;
+}
+.sm-landing .breathe-r {
+  transform-origin: 1196px 430px;
+  animation: sm-breathe 9s ease-in-out infinite;
+}
+
+/* Hero: soft colour wash behind the fans. */
+.sm-landing .hero-wash {
+  background:
+    radial-gradient(55% 60% at 0% 0%, rgba(139, 124, 246, 0.16), transparent 70%),
+    radial-gradient(45% 55% at 100% 0%, rgba(47, 181, 160, 0.12), transparent 70%),
+    radial-gradient(40% 40% at 50% 0%, rgba(255, 122, 47, 0.06), transparent 70%);
+}
+/* Hero content enters as one block. */
+.sm-landing .hero-in {
+  animation-name: sm-hero-in;
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+@keyframes sm-hero-in {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+}
+
+/* Rotating headline words: every word sits in the same grid cell, so the slot
+   is as wide as its longest word. Ghosts hold the width, invisibly. */
+.sm-landing .swap-slot {
+  display: inline-grid;
+  vertical-align: bottom;
+}
+/* The pair hugs the gap between the slots; spare width goes to the outer edges. */
+.sm-landing .swap-slot.to-end { justify-items: end; }
+.sm-landing .swap-slot.to-start { justify-items: start; }
+.sm-landing .swap-slot > * {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+.sm-landing .swap-ghost {
+  visibility: hidden;
+}
+.sm-landing .swap-word {
+  transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sm-landing .swap-word.is-out {
+  opacity: 0;
+}
+.sm-landing .swap-slide.is-out {
+  transform: translateY(18px);
+}
+.sm-landing .swap-word.is-enter {
+  opacity: 0;
+  transition: none;
+}
+.sm-landing .swap-slide.is-enter {
+  transform: translateY(18px);
+}
+.sm-landing .qr-pill:hover {
+  translate: 0 -2px;
+  scale: 1.04;
+}
+
+/* "Made for…" strip under the hero CTAs: label between hairlines, fading marquee edges. */
+.sm-landing .strip-line {
+  height: 1px;
+  flex: 1;
+  max-width: 260px;
+  background: linear-gradient(90deg, transparent, var(--line));
+}
+.sm-landing .strip-line.flip {
+  background: linear-gradient(270deg, transparent, var(--line));
+}
+.sm-landing .marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+/* Fan draw-in: the resting state is fully drawn (dashoffset 0), so with
+   animation off (reduced motion) the curves are simply there. */
+.sm-landing .fan-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation-name: sm-draw;
+  animation-duration: 1.8s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: backwards;
+}
+.sm-landing .fan-dot {
+  animation: sm-fade 0.8s ease 1.5s backwards;
+}
+.sm-landing .ping {
+  animation: sm-ping 1.8s ease-out infinite;
+}
+.sm-landing .scan {
+  animation: sm-scan 2.2s ease-in-out infinite;
+}
+.sm-landing .dash {
+  animation: sm-dash 1s linear infinite;
+}
+.sm-landing .slidein {
+  animation-name: sm-slidein;
+  animation-duration: 6s;
+  animation-timing-function: ease;
+  animation-iteration-count: infinite;
+}
+.sm-landing .fillx-loop {
+  transform-origin: left;
+  animation: sm-fillx 4s ease-in-out infinite;
+}
+
+.sm-landing .marquee {
+  animation: sm-marquee 36s linear infinite;
+}
+/* Pausable, so moving content can be stopped (WCAG 2.2.2). */
+.sm-landing .marquee-wrap:hover .marquee,
+.sm-landing .marquee-wrap:focus-within .marquee {
+  animation-play-state: paused;
+}
+.sm-landing .tour-progress {
+  transform-origin: left;
+  animation: sm-fillx 7s linear both;
+}
+.sm-landing .spin-slow {
+  animation: sm-spin 40s linear infinite;
+}
+.sm-landing .scan-slow {
+  animation: sm-scan 2.6s ease-in-out infinite;
+}
+
+/* Scroll reveal fallback for browsers without scroll-driven animations:
+   RevealObserver adds .io-reveal to the page and .in to each .reveal it sees.
+   Without JavaScript nothing is hidden. */
+.sm-landing.io-reveal .reveal {
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s ease,
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease;
+}
+.sm-landing.io-reveal .reveal:not(.in) {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+@keyframes sm-draw {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes sm-fade {
+  from { opacity: 0; }
+}
+@keyframes sm-shine {
+  to { background-position: 300% 0; }
+}
+@keyframes sm-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.07); }
+}
+@keyframes sm-stripes {
+  to { background-position: 0 14px; }
+}
+@keyframes sm-up {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sm-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes sm-marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes sm-slidein {
+  0%, 8% { opacity: 0; transform: translateY(-16px); }
+  16%, 86% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; }
+}
+@keyframes sm-fillx {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes sm-scan {
+  0%, 100% { top: 6%; }
+  50% { top: 90%; }
+}
+@keyframes sm-dash {
+  to { stroke-dashoffset: -40; }
+}
+@keyframes sm-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Live device stage: a fixed 1180×560 composition scaled with zoom.
+   1260/1000/700 are the design's steps; 800 and 420 are added so the
+   stage never overflows the viewport between them (down to 360px). */
+.sm-landing .stage { zoom: 1; }
+@media (max-width: 1260px) { .sm-landing .stage { zoom: 0.8; } }
+@media (max-width: 1000px) {
+  .sm-landing .stage { zoom: 0.62; }
+  .sm-landing .hide-md { display: none !important; }
+}
+@media (max-width: 800px) { .sm-landing .stage { zoom: 0.5; } }
+@media (max-width: 700px) {
+  .sm-landing .stage { zoom: 0.3; }
+  .sm-landing .two { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 420px) { .sm-landing .stage { zoom: 0.25; } }
+
+.sm-landing .nav-short { display: none; }
+
+/* Narrow phones: the pill nav keeps logo, toggle and Book a demo on one row. */
+@media (max-width: 440px) {
+  .sm-landing .nav-pill { gap: 12px !important; padding-left: 14px !important; }
+  .sm-landing .nav-pill > div { gap: 8px !important; }
+  .sm-landing .nav-btn { padding: 10px 13px !important; font-size: 14px !important; }
+  .sm-landing .nav-icon { display: none; }
+  .sm-landing .nav-long { display: none; }
+  .sm-landing .nav-short { display: inline; }
+  .sm-landing .nav-pill button { width: 40px !important; height: 40px !important; }
+  .sm-landing .nav-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sm-landing .hero { padding-left: 20px !important; padding-right: 20px !important; }
+}
+/* Final CTA QR: 12px cells, 9px on narrow phones. */
+.sm-landing .qr { width: 252px; height: 252px; }
+@media (max-width: 500px) { .sm-landing .qr { width: 189px; height: 189px; } }
+
+/* Reduced motion: every animation off, including SVG <animateMotion> dots. */
+@media (prefers-reduced-motion: reduce) {
+  .sm-landing * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .sm-landing .motion-dot,
+  .sm-landing .beam,
+  .sm-landing .hub-ring {
+    display: none;
+  }
+  .sm-landing.io-reveal .reveal:not(.in) {
+    opacity: 1;
+    transform: none;
+  }
+}

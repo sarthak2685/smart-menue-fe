@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/*
+ * Smart Menu design tokens, synced to the v2 design (landing + staff dashboard).
+ * Token names are kept from the first version so every page keeps working:
+ * "leaf" is now the saffron brand scale, paper/surface/ink/line the warm neutrals.
+ * Light values live here; the staff and admin apps switch to the dark set below
+ * (dark by default, like the dashboard design; <html data-theme="light"> opts out).
+ * Text on a solid saffron fill uses `text-on-brand`, never white.
+ */
+@theme {
+  --font-sans: var(--font-dm), var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-ui), ui-sans-serif, sans-serif;
+  --font-deva: var(--font-devanagari), var(--font-ui), sans-serif;
+
+  --color-leaf-950: #17181c; /* scrims and deepest ink */
+  --color-leaf-900: #ff7a2f; /* saffron: primary fills */
+  --color-leaf-800: #ff8d4b; /* saffron hover */
+  --color-leaf-700: #b3470c; /* saffron text, borders, focus (AA on light) */
+  --color-leaf-600: #c2551a;
+  --color-chart: #e8641c;
+  --color-leaf-200: #f6c9a8;
+  --color-leaf-100: #fde3d0;
+  --color-leaf-50: #fff1e6;
+  --color-on-brand: #17181c;
+
+  /* Status only (pending, unpaid, cooking). */
+  --color-amber-800: #875f00;
+  --color-amber-600: #a87212;
+  --color-amber-500: #e0a100;
+  --color-amber-400: #e9c46a;
+  --color-amber-100: #fbefcf;
+
+  --color-chili-700: #9c2a17;
+  --color-chili-600: #c2361f;
+  --color-chili-100: #f8dcd6;
+  --color-chili-50: #fcefec;
+
+  --color-ok: #1e8a52;
+  --color-ok-text: #1a7345;
+  --color-ok-bg: rgb(30 138 82 / 0.12);
+
+  --color-paper: #f6f3ee;
+  --color-surface: #ffffff;
+  --color-surface-2: #efebe4;
+  --color-ink: #17181c;
+  --color-ink-muted: #5c5d65;
+  --color-ink-subtle: #6b6c74;
+  --color-line: #e3ded4;
+  --color-line-strong: #cfc8bb;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-raise: 0 1px 0 rgb(40 30 20 / 0.04), 0 1px 3px rgb(40 30 20 / 0.06);
+  --shadow-float: 0 22px 50px -22px rgb(40 30 20 / 0.35), 0 2px 6px rgb(40 30 20 / 0.08);
+  --shadow-ticket: 0 22px 50px -24px rgb(40 30 20 / 0.5);
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  --breakpoint-xs: 26rem;
+
+  --animate-ring: ring 1.4s ease-in-out infinite;
+  @keyframes ring {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(194 54 31 / 0.45); }
+    50% { box-shadow: 0 0 0 8px rgb(194 54 31 / 0); }
+  }
+}
+
+/* Staff and admin apps: dark by default (dashboard design), light when chosen. */
+:root:has(.sm-staff):not([data-theme="light"]) {
+  color-scheme: dark;
+  --color-leaf-950: #000000;
+  --color-leaf-900: #ff7a2f;
+  --color-leaf-800: #ff8d4b;
+  --color-leaf-700: #ff9a5c;
+  --color-leaf-600: #ff9a5c;
+  --color-chart: #ff7a2f;
+  --color-leaf-200: #7a4526;
+  --color-leaf-100: #3d2517;
+  --color-leaf-50: #261a13;
+
+  --color-amber-800: #f2c14e;
+  --color-amber-600: #f2c14e;
+  --color-amber-500: #e0a100;
+  --color-amber-400: #8a6d1c;
+  --color-amber-100: #3a3014;
+
+  --color-chili-700: #ff8a7a;
+  --color-chili-600: #f2624f;
+  --color-chili-100: #4a1d18;
+  --color-chili-50: #2d1512;
+
+  --color-ok: #2f9e63;
+  --color-ok-text: #5ed196;
+  --color-ok-bg: rgb(47 158 99 / 0.16);
+
+  --color-paper: #0c0d10;
+  --color-surface: #15171c;
+  --color-surface-2: #1f222a;
+  --color-ink: #f3f0ea;
+  --color-ink-muted: #a6a6af;
+  --color-ink-subtle: #8f8f99;
+  --color-line: #2a2e37;
+  --color-line-strong: #3a3f4a;
+
+  --shadow-raise: 0 1px 0 rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-float: 0 22px 50px -20px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.4);
+  --shadow-ticket: 0 22px 50px -24px rgb(0 0 0 / 0.8);
+}
+:root:has(.sm-staff)[data-theme="light"] {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: rgb(255 122 47 / 0.3);
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-leaf-700);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  [lang="hi"] {
+    font-family: var(--font-deva);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .display-tight {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 96, "wdth" 82;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 48;
+    letter-spacing: -0.02em;
+  }
+  /* Kitchen-ticket perforation edge, used for KOT cards and invoices. */
+  .perforated {
+    --hole: 7px;
+    mask:
+      radial-gradient(circle at 50% 0, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) 0 0 / 22px 51% repeat-x,
+      radial-gradient(circle at 50% 100%, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) 0 100% / 22px 51% repeat-x;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
