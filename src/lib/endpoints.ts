@@ -53,10 +53,14 @@ export const authApi = {
 
 export const platformApi = {
   outlets: () => api<PlatformOutlet[]>("/platform/outlets"),
+  outlet: (id: string) => api<PlatformOutlet>(`/platform/outlets/${id}`),
   createOutlet: (body: { outletName: string; ownerName: string; ownerEmail: string; ownerPassword: string }) =>
     api<Outlet>("/platform/outlets", { method: "POST", body }),
+  updateOutlet: (id: string, body: { name?: string; ownerName?: string; gstin?: string; fssai?: string }) =>
+    api<PlatformOutlet>(`/platform/outlets/${id}`, { method: "PATCH", body }),
   setStatus: (id: string, status: Outlet["status"]) =>
     api<Outlet>(`/platform/outlets/${id}/status`, { method: "PATCH", body: { status } }),
+  deleteOutlet: (id: string) => api<{ ok: true }>(`/platform/outlets/${id}`, { method: "DELETE" }),
 };
 
 export const outletApi = {

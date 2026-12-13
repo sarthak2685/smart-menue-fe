@@ -72,14 +72,13 @@ export function LinkButton({
   );
 }
 
-export function IconButton({
-  label,
-  className,
-  children,
-  ...rest
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) {
+export const IconButton = forwardRef<
+  HTMLButtonElement,
+  React.ButtonHTMLAttributes<HTMLButtonElement> & { label: string }
+>(function IconButton({ label, className, children, ...rest }, ref) {
   return (
     <button
+      ref={ref}
       type="button"
       aria-label={label}
       title={label}
@@ -92,4 +91,4 @@ export function IconButton({
       {children}
     </button>
   );
-}
+});

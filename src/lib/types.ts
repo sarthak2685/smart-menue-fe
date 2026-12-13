@@ -35,6 +35,7 @@ export interface Outlet {
 
 export interface PlatformOutlet extends Outlet {
   ownerEmail: string;
+  ownerName: string;
 }
 
 export interface Me {
